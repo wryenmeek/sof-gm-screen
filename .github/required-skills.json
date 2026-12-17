@@ -76,6 +76,21 @@
       "enforcement": "gate"
     },
     {
+      "pattern": "eslint.config.js",
+      "required_skills": ["code-review"],
+      "enforcement": "gate"
+    },
+    {
+      "pattern": "tsconfig.json",
+      "required_skills": ["code-review"],
+      "enforcement": "gate"
+    },
+    {
+      "pattern": "knip.json",
+      "required_skills": ["code-review"],
+      "enforcement": "gate"
+    },
+    {
       "pattern": ".github/workflows/**",
       "required_skills": ["antigravity-guard"],
       "enforcement": "gate"

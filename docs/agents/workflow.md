@@ -67,8 +67,9 @@ Choose single-ticket or orchestrated execution:
 - **Full spec task graph (`implement-spec`):** Read [`.agents/skills/implement-spec/SKILL.md`](../../.agents/skills/implement-spec/SKILL.md).
   1. Create an integration branch off `main`.
   2. For each unblocked frontier ticket, launch a fresh implementer subagent in an isolated git worktree on its own branch driving `tdd`.
-  3. Merge completed ticket branches into the integration branch via a merger subagent, advancing the frontier. _(Never run git merge from inside a child worktree; perform all branch merges from the root repository or integration worktree)._
-  4. Run `code-review` across the integration branch and remediate all findings in a fresh implementer subagent.
+  3. Merge completed ticket branches into the integration branch via a merger subagent, advancing the frontier. _(Never run git merge from inside a child worktree; perform all branch merges from the root repository or integration worktree)._ Give a manual `--no-ff` merge commit a `Merge ...` or `chore: merge ...` subject so `.githooks/commit-msg` accepts it.
+  4. Rebuild generated assets once on the integration branch: implementer subagents that touch `src/**` or `Index.html` leave the `scripts/export-static.js` outputs (`public/index.html`, `public/tabletop-bundle.js`, `public/tabletop-bundle.js.map`) uncommitted in their worktrees, because minified and sourcemap output differs between worktrees. After the last slice is merged, run `node scripts/export-static.js` from the integration worktree and commit the regenerated `public/` files there.
+  5. Run `code-review` across the integration branch and remediate all findings in a fresh implementer subagent.
 - **Completion criterion:** Every acceptance criterion on the ticket(s) is genuinely implemented (no stubbed acceptance criteria), `npm run check` passes 100%, and `code-review` reports zero unresolved violations.
 
 ### 5. Review, PR, and retrospective (`code-review` → `pr` → `retro`)
